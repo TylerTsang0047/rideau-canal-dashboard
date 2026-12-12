@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Rideau Canal Skateway Monitoring</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="header-content">
+            <p class="eyebrow">CST8916 Final Project</p>
+            <h1>Rideau Canal Skateway</h1>
+            <p>Real-time ice conditions monitoring system</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="system-overview">
+            <div>
+                <h2>Overall System Status</h2>
+                <span id="overall-status"
+                      class="badge unknown"
+                      role="status">
+                    Loading
+                </span>
+            </div>
+
+            <div class="update-info">
+                <p id="last-updated">Waiting for data...</p>
+                <p>Auto-refresh: every 30 seconds</p>
+            </div>
+        </section>
+
+        <p id="error-message" role="alert"></p>
+
+        <section>
+            <h2>Monitoring Locations</h2>
+            <div id="sensor-cards" class="sensor-grid"></div>
+        </section>
+
+        <section>
+            <h2>Historical Trends — Last Hour</h2>
+
+            <div class="chart-grid">
+                <article class="chart-card">
+                    <h3>Ice Thickness (cm)</h3>
+                    <div class="chart-container">
+                        <canvas id="ice-chart"
+                                role="img"
+                                aria-label="Historical ice thickness by location">
+                        </canvas>
+                    </div>
+                </article>
+
+                <article class="chart-card">
+                    <h3>Surface Temperature (°C)</h3>
+                    <div class="chart-container">
+                        <canvas id="temperature-chart"
+                                role="img"
+                                aria-label="Historical surface temperature by location">
+                        </canvas>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <p class="disclaimer">
+            Educational demonstration using simulated sensor data.
+            Not intended for actual skating safety decisions.
+        </p>
+    </main>
+
+    <footer>
+        CST8916 — Remote Data and Real-time Applications
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
